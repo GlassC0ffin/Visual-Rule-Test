@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@400;600&display=swap');
+
+:root {
+  --ink: #1a1330;
+  --ink-raised: #241c3d;
+  --line: #3a2f56;
+  --bone: #f2e3dc;
+  --bone-dim: #9d8eb0;
+  --ember: #e17b4a;
+  --ember-dim: #a85332;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: 'Space Mono', monospace;
+}
+
+.page-header {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 3.2rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.6rem;
+  color: var(--bone);
+}
+
+.subhead {
+  font-size: 0.85rem;
+  color: var(--bone-dim);
+  max-width: 46ch;
+  line-height: 1.6;
+  margin: 0;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+}
+
+.test {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.test:last-child {
+  border-bottom: none;
+}
+
+.test-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 0.4rem;
+}
+
+.test h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.7rem;
+  margin: 0 0 1.4rem;
+  color: var(--bone);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  background: var(--ink-raised);
+  border: 1px solid var(--line);
+  cursor: crosshair;
+}
+
+.caption {
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--bone-dim);
+  max-width: 62ch;
+  margin: 1.4rem 0 0;
+}
+
+.page-footer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  font-size: 0.7rem;
+  color: var(--bone-dim);
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triad Decay — Visual Rule Tests</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Triad Decay</h1>
+    <p class="subhead">Four tests. One shape. One rule: everything that holds a form eventually stops holding it.</p>
+  </header>
+
+  <main>
+
+    <section class="test" id="test1">
+      <div class="test-label">Test 1</div>
+      <h2>Sigil Seed</h2>
+      <canvas id="canvas1" width="800" height="500"></canvas>
+      <p class="caption">
+        The rule under test is the triangle itself as a repeatable unit — same three-point construction, redrawn on a grid at varying scale and rotation.
+        No input controls this test; it runs on load to prove the shape survives repetition.
+        After the first pass, the rotation step was changed to a fixed 15° increment per cell so the drift across the grid reads as systematic rather than random.
+      </p>
+    </section>
+
+    <section class="test" id="test2">
+      <div class="test-label">Test 2</div>
+      <h2>Behavior Rule — Decay</h2>
+      <canvas id="canvas2" width="800" height="500"></canvas>
+      <p class="caption">
+        Each triangle loses opacity and scale on a timer and respawns at full strength once it hits zero.
+        There is no input; decay speed is fixed per column and increases left to right, so the rule's force is visible without needing an explanation.
+        The starting version decayed every cell at the same rate — it read as flicker, not decay — so the per-column rate increase was added to make the direction of the rule legible.
+      </p>
+    </section>
+
+    <section class="test" id="test3">
+      <div class="test-label">Test 3</div>
+      <h2>Gesture Language</h2>
+      <canvas id="canvas3" width="800" height="500"></canvas>
+      <p class="caption">
+        The same decay rule from Test 2 is applied to a single triangle, but the decay speed is no longer fixed.
+        Vertical mouse position is the input: near the top of the canvas decay is nearly frozen, near the bottom it collapses almost immediately.
+        Mapping was originally linear, which made the middle of the canvas feel identical to the edges — it was changed to an eased curve so the control feels deliberate rather than flat.
+      </p>
+    </section>
+
+    <section class="test" id="test4">
+      <div class="test-label">Test 4</div>
+      <h2>Atmosphere — Trails</h2>
+      <canvas id="canvas4" width="800" height="500"></canvas>
+      <p class="caption">
+        The constraint is a trail: instead of clearing the canvas fully each frame, a low-opacity black layer is painted over it, so decaying triangles leave a fading ghost behind them.
+        There is no direct input — the atmosphere is a property of how the field is redrawn, not an added effect.
+        The clear-alpha value was tuned down until the trails were readable at a glance but gone within roughly a second, so the bleed reads as residue rather than smear.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>Built from plain HTML canvas + JavaScript. No libraries.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
